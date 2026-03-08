@@ -58,7 +58,7 @@ function initFetch() {
           urlOrRequest = new Request(request.url, urlOrRequest);
         }
       } catch (e) {
-        debugger;
+        // debugger;
       }
     }
 

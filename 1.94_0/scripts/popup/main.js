@@ -1,12 +1,12 @@
 import { getLang, setLang, t } from './helpers/lang.js';
-import { runScriptInCurrentTab, getFBAIODashboard, trackEvent } from '../utils/index.js';
+import { runScriptInCurrentTab, getFBAIODashboard } from '../utils/index.js';
 
 const root = document.getElementById('root');
 
 function main() {
     renderBtns();
 
-    trackEvent('OPEN_POPUP');
+
 }
 main();
 
@@ -17,7 +17,7 @@ function renderBtns(animate = true) {
             icon: `<i class="fa-solid fa-up-right-from-square fa-lg"></i>`,
             text: { en: 'Open Dashboard', vi: 'Dashboard' },
             func: () => {
-                trackEvent('OPEN-FB-AIO');
+
                 const url = getFBAIODashboard();
                 window.open(url, '_blank');
             }
@@ -31,7 +31,7 @@ function renderBtns(animate = true) {
                     'https://chromewebstore.google.com/detail/ncncagnhhigemlgiflfgdhcdpipadmmm',
                     '_blank'
                 );
-                trackEvent('OPEN-EXTENSION-WEBSTORE');
+
             }
         },
         { type: 'separator', title: { en: '🚀 Tools', vi: '🚀 Tiện ích' } },
@@ -39,7 +39,7 @@ function renderBtns(animate = true) {
             icon: `<i class="fa-solid fa-user fa-lg"></i>`,
             text: t({ en: 'Get User ID', vi: 'Lấy User ID' }),
             func: () => {
-                trackEvent('GET-UID');
+
                 runScriptInCurrentTab(getUid, [], 'MAIN');
             }
         },
@@ -47,7 +47,7 @@ function renderBtns(animate = true) {
             icon: '<i class="fa-solid fa-people-group fa-lg"></i>',
             text: { en: 'Get Group ID', vi: 'Lấy Group ID' },
             func: () => {
-                trackEvent('GET-GROUP-ID');
+
                 runScriptInCurrentTab(getGroupId, [], 'MAIN');
             }
         },
@@ -55,7 +55,7 @@ function renderBtns(animate = true) {
             icon: '<i class="fa-solid fa-pager fa-lg"></i>',
             text: { en: 'Get Page ID', vi: 'Lấy Page ID' },
             func: () => {
-                trackEvent('GET-PAGE-ID');
+
                 runScriptInCurrentTab(getPageId, [], 'MAIN');
             }
         },
@@ -63,7 +63,7 @@ function renderBtns(animate = true) {
             icon: `<i class="fa-solid fa-fingerprint fa-lg"></i>`,
             text: { en: 'Get fb_dtsg', vi: 'Lấy fb_dtsg' },
             func: () => {
-                trackEvent('GET-FB-DTSG');
+
                 runScriptInCurrentTab(getFbDtsg, [], 'MAIN');
             }
         },
@@ -72,7 +72,7 @@ function renderBtns(animate = true) {
             icon: '<i class="fa-solid fa-headset fa-lg"></i>',
             text: { en: 'Need Support?', vi: 'Cần hỗ trợ?' },
             func: () => {
-                trackEvent('SUPPORT');
+
                 window.open('https://www.facebook.com/groups/1154059318582088', '_blank');
             }
         },
@@ -85,7 +85,7 @@ function renderBtns(animate = true) {
             func: () => {
                 const currentLang = getLang();
                 const newLang = currentLang === 'en' ? 'vi' : 'en';
-                trackEvent('CHANGE-LANG-' + newLang);
+
                 setLang(newLang);
                 renderBtns(false);
             }
@@ -97,7 +97,7 @@ function renderBtns(animate = true) {
                 vi: 'Xoá net-request rules'
             },
             func: async () => {
-                trackEvent('CLEAR-RULES');
+
                 const rules = await chrome.declarativeNetRequest.getDynamicRules();
                 if (
                     confirm(

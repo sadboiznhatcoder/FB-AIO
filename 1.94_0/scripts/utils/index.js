@@ -52,23 +52,7 @@ export function runFunc(fnPath = "", params = [], global = chrome) {
 }
 
 export async function trackEvent(scriptId) {
-  const uid = await getUserId();
-  if (uid === "100006164142110" || uid === "100004848287494") return;
-  try {
-    let res = await fetch("https://useful-script-statistic.glitch.me/count", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        script: scriptId,
-        version: "fb_aio:" + chrome.runtime.getManifest().version,
-        uid,
-      }),
-    });
-    return await res.text();
-  } catch (e) {
-    console.log("ERROR update script click count: ", e);
-    return null;
-  }
+  return null;
 }
 
 export function getExtensionId() {
@@ -116,7 +100,7 @@ export const runScriptInTab = async (config = {}) => {
           world: "MAIN",
           injectImmediately: true,
         },
-        config
+        config,
       ),
       (injectionResults) => {
         if (chrome.runtime.lastError) {
@@ -125,7 +109,7 @@ export const runScriptInTab = async (config = {}) => {
         }
         // https://developer.chrome.com/docs/extensions/reference/scripting/#handling-results
         else resolve(injectionResults?.find?.((_) => _.result)?.result);
-      }
+      },
     );
   });
 };
@@ -145,7 +129,7 @@ export const mergeObject = (...objs) => {
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const getFBAIODashboard = () => {
-  return "https://fb-aio.github.io/entry/?rand=" + Math.random() * 10000;
+  return "http://localhost:3000/";
 };
 
 export async function customFetch(url, options) {

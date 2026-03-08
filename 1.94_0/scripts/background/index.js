@@ -33,11 +33,11 @@ function main() {
       chrome.tabs.create({ url });
 
       if (await utils.hasUserId()) {
-        await utils.trackEvent("fb-aio-RE-INSTALLED");
+        // tracking disabled
       }
       // create new unique id and save it
       await utils.setUserId();
-      utils.trackEvent("fb-aio-INSTALLED");
+      // tracking disabled
     } else if (reason == "update" || reason == "chrome_update") {
       const url = utils.getFBAIODashboard();
       chrome.tabs.create({
